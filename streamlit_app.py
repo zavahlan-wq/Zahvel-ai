@@ -1,3 +1,4 @@
+import time
 import streamlit as st
 from google import genai
 
@@ -36,16 +37,21 @@ if st.button("Generate Engineering Solution", type="primary"):
             )
             response = None
             last_error = ""
-            for model_name in ["gemini-flash-latest", "gemini-2.5-flash-lite", "gemini-3.8-flash"]:
-                try:
-                    response = client.models.generate_content(
-                        model=model_name,
-                        contents=prompt,
-                    )
+            models_to_try = ["gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-3.5-flash"]
+
+            for model_name in models_to_try:
+                for attempt in range(2):
+                    try:
+                        response = client.models.generate_content(
+                            model=model_name,
+                            contents=prompt,
+                        )
+                        break
+                    except Exception as e:
+                        last_error = f"{model_name}: {str(e)}"
+                        time.sleep(2)
+                if response:
                     break
-                except Exception as e:
-                    last_error = str(e)
-                    continue
 
             if response:
                 st.markdown("### Engineering Solution")
