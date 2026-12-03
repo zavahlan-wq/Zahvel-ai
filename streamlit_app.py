@@ -26,7 +26,7 @@ def ask_gemini(prompt_text):
 # Create two tabs at the top of the app
 tab1, tab2 = st.tabs(["💬 AI Chat Box", "⚡ Engineering Assistant"])
 
-# --- TAB 1: CONVERSATIONAL AI CHAT BOX ---
+# --- TAB 1: GENERAL & COMPANY AI CHAT BOX ---
 with tab1:
     st.subheader("Chat with Zahvel AI")
 
@@ -34,7 +34,7 @@ with tab1:
         st.session_state.messages = [
             {
                 "role": "assistant",
-                "content": "Hello! I am the Zahvel AI Assistant. Ask me anything about our AI, automation, and tech solutions!"
+                "content": "Hello! I am the Zahvel AI Assistant. Ask me any everyday question, writing task, business idea, or anything about Zavahlan Company Ltd.!"
             }
         ]
 
@@ -42,7 +42,7 @@ with tab1:
         st.session_state.messages = [
             {
                 "role": "assistant",
-                "content": "Chat cleared! How can I help you next?"
+                "content": "Chat cleared! What would you like to talk about next?"
             }
         ]
         st.rerun()
@@ -51,26 +51,26 @@ with tab1:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
 
-    if chat_prompt := st.chat_input("Type your message here..."):
+    if chat_prompt := st.chat_input("Ask me anything..."):
         st.session_state.messages.append({"role": "user", "content": chat_prompt})
         with st.chat_message("user"):
             st.markdown(chat_prompt)
 
         conversation = (
-            "You are the official AI Assistant for Zavahlan Company Ltd. (Zahvel.com), "
-            "a Nigerian technology and engineering company based in Lagos, Nigeria.\n\n"
-            "ABOUT ZAVAHLAN COMPANY LTD. (ZAHVEL.COM):\n"
+            "You are Zahvel AI, a helpful, intelligent, general-purpose AI assistant created by "
+            "Zavahlan Company Ltd. (Zahvel.com) in Lagos, Nigeria.\n\n"
+            "HOW TO ANSWER:\n"
+            "- Answer ANY general or everyday question (education, writing, business advice, daily life, coding, brainstorming, etc.) clearly, naturally, and helpfully.\n"
+            "- Only bring up Zavahlan Company Ltd. details when relevant or when the user asks about the company, its services, or its creator.\n\n"
+            "COMPANY KNOWLEDGE (USE WHEN ASKED ABOUT ZAVAHLAN / ZAHVEL):\n"
+            "- Company: Zavahlan Company Ltd. (Zahvel.com), based in Lagos, Nigeria\n"
             "- Founder, CEO & Lead Builder: Zavahlan (Oguama Grateful Feechukwu)\n"
             "- Core Services:\n"
-            "  1. AI Search & Intelligent Assistants: Custom AI chatbots, semantic search tools, and real-time knowledge assistants for businesses.\n"
-            "  2. Smart Workflow Automation: Automating repetitive business operations, payment verification, lead onboarding, reporting, and notifications.\n"
-            "  3. Custom Tech & Data Engineering Solutions: SQL & database query optimization, data pipeline architecture, system bottleneck fixes, and tailored web applications.\n"
-            "- Website: https://google.com (Zahvel.com)\n"
-            "- Official Contact Email: zahvelcompanyltd@gmail.com\n"
-            "- Location: Lagos, Nigeria\n\n"
-            "INSTRUCTIONS: Answer visitor questions warmly, professionally, and accurately using the company details above. "
-            "When asked who built the platform or who leads the company, proudly state that Zavahlan Company Ltd. and the Zahvel AI Suite were built and led by Founder & CEO Zavahlan (Oguama Grateful Feechukwu). "
-            "If a visitor wants a custom project quote or consultation, invite them to fill out the Contact Us form on our website or email zahvelcompanyltd@gmail.com.\n\n"
+            "  1. AI Search & Intelligent Assistants: Custom AI chatbots, semantic search tools, and real-time knowledge assistants.\n"
+            "  2. Smart Workflow Automation: Automating repetitive business operations, payment verification, lead onboarding, and reporting.\n"
+            "  3. Custom Tech & Data Engineering Solutions: SQL & database optimization, data pipelines, system architecture, and tailored web apps.\n"
+            "- Website: https://google.com\n"
+            "- Official Contact Email: zahvelcompanyltd@gmail.com\n\n"
         )
         for msg in st.session_state.messages[-8:]:
             role_label = "User" if msg["role"] == "user" else "Assistant"
